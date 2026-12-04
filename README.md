@@ -1,71 +1,82 @@
-# Papa-Project Komuniti
+*Komuniti Papa-Project*
 
-Komuniti profesional untuk ambil gig B2B dan kongsi komisen sebagai pasukan.
+# Dapatkan gig bernilai tinggi. Menang sebagai satu pasukan.
 
-- **Frontend:** Next.js 14 (App Router, TypeScript) di `frontend/`
-- **Backend:** FastAPI (Python 3.12) + SQLite di `backend/`
-- **Ejen AI:** Scout, Qualifier, Proposal, C-Suite Translator, Workflow Detection (melalui Anthropic API, kunci hanya di pelayan)
+Komuniti untuk profesional yang mahu ambil job gig B2B dan kongsi komisen secara adil. Ejen AI berbilang (multi-agent) mengesan peluang, memadankan peranan dan menjejak komisen pasukan.
 
-## Struktur
+[Sertai Komuniti](#sertai)
 
-```
-papa-komuniti/
-├── frontend/                 # Next.js
-│   ├── app/                  # layout, page, globals.css
-│   ├── components/           # JoinForm, AgentDemo, ContentHub, KnowledgeBoard, CommissionCalculator
-│   └── lib/                  # api.ts (fetch ke backend), content.ts (kandungan Story/Reel/Post/Training/Quiz)
-├── backend/                  # FastAPI
-│   ├── app/
-│   │   ├── main.py           # app, CORS, router
-│   │   ├── config.py db.py models.py schemas.py ratelimit.py
-│   │   ├── agents/           # prompts.py, runner.py
-│   │   └── routers/          # members, knowledge, agents, commission
-│   ├── tests/                # pytest
-│   ├── requirements.txt  Dockerfile  .env.example
-├── docker-compose.yml        # backend sahaja (pilihan)
-└── .github/workflows/ci.yml  # ujian backend + build frontend
-```
+---
 
-## Jalankan secara tempatan
+## 4 Peranan Gig
+Setiap deal digerakkan oleh pasukan kecil. Pilih peranan anda.
 
-**Backend**
-```bash
-cd backend
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-cp .env.example .env          # isi ANTHROPIC_API_KEY jika mahu ejen AI aktif
-uvicorn app.main:app --reload # http://localhost:8000/docs
-pytest
-```
+### 🎯 Technical Closer
+Pegang demo teknikal, jawab soalan sukar dan tutup deal.  
+**Sesuai:** jurutera, solution architect
 
-**Frontend**
-```bash
-cd frontend
-cp .env.example .env.local
-npm install
-npm run dev                   # http://localhost:3000
-```
+### 🏭 Industry Insider
+Faham selok-belok industri, pembeli dan isu sebenar di lapangan.  
+**Sesuai:** veteran kilang, logistik, kewangan
 
-## API
+### 🧭 C-Suite Translator
+Terjemah teknikal kepada bahasa ROI, risiko dan strategi untuk CEO/CFO.  
+**Sesuai:** pengurus, perunding, PM
 
-| Kaedah | Laluan | Fungsi |
-|---|---|---|
-| POST | `/api/members` | Daftar minat (emel/WhatsApp sama = kemas kini) |
-| GET | `/api/members` | Senarai pendaftar, perlukan header `X-Admin-Key` |
-| GET/POST | `/api/knowledge` | Papan perkongsian ilmu |
-| POST | `/api/agents/run` | Jalankan ejen AI (had 10 permintaan seminit per IP) |
-| POST | `/api/commission/calc` | Kiraan komisen deterministik |
-| GET | `/api/health` | Status |
+### 🔍 Workflow Detection
+Kesan proses manual, bottleneck dan peluang automasi dalam syarikat klien.  
+**Sesuai:** analyst, process engineer
 
-## Deploy
+---
 
-1. **Backend** → Render / Railway / Fly.io (guna `backend/Dockerfile`). Tetapkan env: `CORS_ORIGINS=https://<domain-frontend>`, `ANTHROPIC_API_KEY`, `ADMIN_KEY`.
-   SQLite sesuai untuk permulaan; untuk produksi tukar `DATABASE_URL` kepada Postgres dan tambah `psycopg[binary]` dalam `requirements.txt`. Cakera percuma Render/Railway tidak kekal, jadi guna volume atau Postgres.
-2. **Frontend** → Vercel (Root Directory: `frontend`). Tetapkan `NEXT_PUBLIC_API_URL=https://<domain-backend>`.
-3. Selepas lulus CI, push ke `main` akan deploy automatik pada kebanyakan platform.
+## Enjin Multi-Agent AI
+Aliran kerja ejen yang menyokong pasukan anda dari peluang hingga bayaran.
 
-## Nota
+**Aliran Kerja:**  
+🛰️ Scout Agent → 🧪 Qualifier Agent → 🧩 Role-Matcher Agent → 📝 Proposal Agent → 💰 Commission Agent
 
-- Jangan commit `.env`. Kunci API tidak pernah masuk ke frontend.
-- Had kadar ringkas dalam memori; untuk berbilang instance guna Redis.
-- Kadar dan pecahan komisen adalah contoh dan tertakluk kepada perjanjian bertulis antara ahli pasukan.
+### Scout
+Pantau isyarat peluang: tender, hiring automasi, aduan proses.
+
+### Qualifier
+Skor bajet, kuasa membuat keputusan dan kesesuaian.
+
+### Role-Matcher
+Padankan ahli komuniti kepada 4 peranan mengikut kepakaran.
+
+### Proposal
+Draf cadangan, ringkasan eksekutif dan peta aliran kerja.
+
+### Commission
+Rekod sumbangan dan kira pecahan komisen telus.
+
+---
+
+## Kalkulator Komisen Pasukan
+Contoh pecahan lalai. Boleh dilaras mengikut persetujuan pasukan.
+
+*(Komponen Interaktif: Kalkulator Komisen)*
+
+---
+
+## Story, Reel, Post, Training & Perkongsian Ilmu
+Pusat kandungan komuniti: bina kehadiran, latih pasukan dan kongsi pengalaman multi-agent.
+
+*(Komponen Interaktif: Hab Kandungan)*
+
+---
+
+## Ejen AI (Cloud)
+Cuba ejen terus di laman ini. Pilih ejen, masukkan situasi dan dapatkan hasil segera.
+
+*(Komponen Interaktif: Demo Ejen AI)*
+
+---
+
+## Sertai Komuniti
+
+*(Komponen Interaktif: Borang Pendaftaran)*
+
+---
+
+> © Papa-Project Komuniti. Kadar dan pecahan komisen adalah contoh dan tertakluk kepada perjanjian bertulis antara ahli pasukan.
