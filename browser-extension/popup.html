@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laporan lawatan 30 hari</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <p class="eyebrow">PAPA KOMUNITI</p>
+        <h1>Laporan lawatan 30 hari</h1>
+      </div>
+      <button id="close" class="close" type="button" aria-label="Tutup">×</button>
+    </header>
+    <p class="intro">Ringkasan statistik daripada rekod pelayar yang disimpan.</p>
+    <p id="connection" class="connection">Menyemak sambungan…</p>
+    <button id="connect" class="secondary" type="button" hidden>Segar semula</button>
+
+    <section class="stats" aria-labelledby="stats-title">
+      <h2 id="stats-title">Statistik 30 hari</h2>
+      <p id="totals" class="totals">Mengira lawatan…</p>
+      <p id="empty" class="empty" hidden>Belum ada halaman yang dipelajari dalam tempoh ini.</p>
+      <ol id="domains" class="domains"></ol>
+    </section>
+
+    <button id="generate" class="primary" type="button" disabled>Jana laporan</button>
+    <p class="privacy">URL diproses dalam pelayar. Hanya statistik ringkas dan domain dihantar ke model Papa yang dipilih.</p>
+    <section id="report" class="report" aria-live="polite" hidden>
+      <h2>Ringkasan</h2>
+      <div id="report-text"></div>
+    </section>
+    <script src="popup.js"></script>
+  </body>
+</html>

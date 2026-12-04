@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "Papa Komuniti: Laporan Lawatan",
+  "version": "1.0.0",
+  "description": "Lihat statistik lawatan 30 hari dan jana laporan dengan model AI Papa.",
+  "permissions": ["history"],
+  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"],
+  "action": {
+    "default_title": "Laporan lawatan 30 hari",
+    "default_popup": "popup.html"
+  }
+}
